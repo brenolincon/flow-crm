@@ -1,12 +1,12 @@
 // src/App.tsx
 
+import { Outlet } from "react-router-dom";
 import { AppLayout } from "./components/layout/AppLayout";
-import { DashboardPage } from "./features/dashboard/DashboardPage";
 
 function App() {
   return (
     <AppLayout>
-      <DashboardPage />
+      <Outlet />
     </AppLayout>
   );
 }

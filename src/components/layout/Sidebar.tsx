@@ -1,12 +1,14 @@
 // src/components/layout/Sidebar.tsx
 
+import { NavLink } from "react-router-dom";
+
 const menuItems = [
-  "Dashboard",
-  "Leads",
-  "Clientes",
-  "Oportunidades",
-  "Tarefas",
-  "Relatórios",
+  { label: "Dashboard", path: "/" },
+  { label: "Leads", path: "/leads" },
+  { label: "Clientes", path: "/customers" },
+  { label: "Oportunidades", path: "/opportunities" },
+  { label: "Tarefas", path: "/tasks" },
+  { label: "Relatórios", path: "/reports" },
 ];
 
 export function Sidebar() {
@@ -16,12 +18,20 @@ export function Sidebar() {
 
       <nav className="space-y-2">
         {menuItems.map((item) => (
-          <button
-            key={item}
-            className="w-full rounded-lg px-4 py-2 text-left text-sm font-medium hover:bg-gray-100"
+          <NavLink
+            key={item.path}
+            to={item.path}
+            className={({ isActive }) =>
+              [
+                "block rounded-lg px-4 py-2 text-sm font-medium",
+                isActive
+                  ? "bg-gray-900 text-white"
+                  : "text-gray-600 hover:bg-gray-100",
+              ].join(" ")
+            }
           >
-            {item}
-          </button>
+            {item.label}
+          </NavLink>
         ))}
       </nav>
     </aside>
