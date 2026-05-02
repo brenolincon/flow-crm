@@ -1,10 +1,10 @@
-// src/app/router.tsx
-
 import { createBrowserRouter } from "react-router-dom";
 
 import App from "../App";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
-import { LoginPage } from "../pages/LoginPage";
+import { LoginPage } from "../features/auth/LoginPage";
+import { ProtectedRoute } from "../features/auth/ProtectedRoute";
+
 import { LeadsPage } from "../pages/LeadsPage";
 import { CustomersPage } from "../pages/CustomersPage";
 import { OpportunitiesPage } from "../pages/OpportunitiesPage";
@@ -13,32 +13,37 @@ import { ReportsPage } from "../pages/ReportsPage";
 
 export const router = createBrowserRouter([
   {
-    path: "/",
-    element: <App />,
+    element: <ProtectedRoute />,
     children: [
       {
-        index: true,
-        element: <DashboardPage />,
-      },
-      {
-        path: "leads",
-        element: <LeadsPage />,
-      },
-      {
-        path: "customers",
-        element: <CustomersPage />,
-      },
-      {
-        path: "opportunities",
-        element: <OpportunitiesPage />,
-      },
-      {
-        path: "tasks",
-        element: <TasksPage />,
-      },
-      {
-        path: "reports",
-        element: <ReportsPage />,
+        path: "/",
+        element: <App />,
+        children: [
+          {
+            index: true,
+            element: <DashboardPage />,
+          },
+          {
+            path: "leads",
+            element: <LeadsPage />,
+          },
+          {
+            path: "customers",
+            element: <CustomersPage />,
+          },
+          {
+            path: "opportunities",
+            element: <OpportunitiesPage />,
+          },
+          {
+            path: "tasks",
+            element: <TasksPage />,
+          },
+          {
+            path: "reports",
+            element: <ReportsPage />,
+          },
+        ],
       },
     ],
   },
